@@ -22,7 +22,7 @@
                 </div>
                 <div class="control-group">
                     <label for="fillColor">Fill Color 1:</label>
-                    <input type="color" id="fillColor" value="#333333" />
+                    <input type="text" id="fillColor" value="#333333" data-jscolor="{}" />
                 </div>
                 <div
                     class="control-group"
@@ -30,7 +30,7 @@
                     style="display: none"
                 >
                     <label for="fillColor2">Fill Color 2 (Gradient):</label>
-                    <input type="color" id="fillColor2" value="#111111" />
+                    <input type="text" id="fillColor2" value="#111111" data-jscolor="{}" />
                 </div>
                 <div class="control-group" id="customFillImageGroup" style="display: none;">
                     <label for="customFillImage">Custom Fill Image:</label>
@@ -42,7 +42,7 @@
                 </div>
                 <div class="control-group">
                     <label for="knobStrokeColor">Knob Stroke Color:</label>
-                    <input type="color" id="knobStrokeColor" value="#555555" />
+                    <input type="text" id="knobStrokeColor" value="#555555" data-jscolor="{}" />
                 </div>
                 <div class="control-group">
                     <label for="knobStrokeWidth">Knob Stroke Width:</label>
@@ -56,11 +56,11 @@
                 </div>
                 <div class="control-group">
                     <label for="strokeColor">Indicator Color:</label>
-                    <input type="color" id="strokeColor" value="#cccccc" />
+                    <input type="text" id="strokeColor" value="#cccccc" data-jscolor="{}" />
                 </div>
                 <div class="control-group">
                     <label for="fontColor">Font Color:</label>
-                    <input type="color" id="fontColor" value="#ffffff" />
+                    <input type="text" id="fontColor" value="#ffffff" data-jscolor="{}" />
                 </div>
                 <div class="control-group">
                     <label for="fontSelector">Google Font:</label>
@@ -114,11 +114,11 @@
                 </div>
                 <div class="control-group">
                     <label for="backgroundColor">Background Color:</label>
-                    <input type="color" id="backgroundColor" value="#f0f0f0" />
+                    <input type="text" id="backgroundColor" value="#f0f0f0" data-jscolor="{}" />
                 </div>
                 <div class="control-group">
                     <label for="resetColor">Reset Colour:</label>
-                    <input type="color" id="resetColor" value="#ff0000" />
+                    <input type="text" id="resetColor" value="#ff0000" data-jscolor="{}" />
                 </div>
                 <div class="control-group">
                     <label for="shadowToggle">Drop Shadow:</label>
@@ -133,7 +133,7 @@
                     style="display: none"
                 >
                     <label for="shadowColor">Shadow Color:</label>
-                    <input type="color" id="shadowColor" value="#000000" />
+                    <input type="text" id="shadowColor" value="#000000" data-jscolor="{}" />
                 </div>
                 <div
                     class="control-group"
@@ -262,7 +262,7 @@
                     style="display: none"
                 >
                     <label for="buttonShadowColor">Shadow Color:</label>
-                    <input type="color" id="buttonShadowColor" value="#000000" />
+                    <input type="text" id="buttonShadowColor" value="#000000" data-jscolor="{}" />
                 </div>
                 <div
                     class="control-group"
@@ -311,20 +311,21 @@
                 </div>
                 <div class="control-group">
                     <label for="sliderFillColor">Slider Fill Color:</label>
-                    <input type="color" id="sliderFillColor" value="#333333" />
+                    <input type="text" id="sliderFillColor" value="#333333" data-jscolor="{}" />
                 </div>
                 <div class="control-group">
                     <label for="handlerFillColor">Handler Fill Color:</label>
-                    <input type="color" id="handlerFillColor" value="#333333" />
+                    <input type="text" id="handlerFillColor" value="#333333" data-jscolor="{}" />
                 </div>
                 <div class="control-group">
                     <label for="handlerStrokeColor"
                         >Handler Stroke Color:</label
                     >
                     <input
-                        type="color"
+                        type="text"
                         id="handlerStrokeColor"
                         value="#555555"
+                        data-jscolor="{}"
                     />
                 </div>
                 <div class="control-group">
@@ -503,6 +504,7 @@
 
         <script src="https://unpkg.com/jszip@3.10.1/dist/jszip.min.js"></script>
         <script src="https://unpkg.com/FileSaver.js@2.0.5/dist/FileSaver.min.js"></script>
+        <script src="jscolor.js"></script>
         <script src="script.js"></script>
     </body>
 </html>
