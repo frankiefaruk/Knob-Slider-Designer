@@ -1,0 +1,341 @@
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #f0f0f0;
+    padding: 20px;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.volume-control {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #333, #111);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+}
+
+.volume-number {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 48px;
+    font-weight: bold;
+    color: white;
+    z-index: 2;
+}
+
+.rotating-part {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    transition: transform 0.1s ease-out;
+}
+
+.volume-marker {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    width: 4px;
+    height: 15px;
+    background-color: #ccc;
+    border-radius: 2px;
+    transform: translateX(-50%);
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+button {
+    padding: 10px 15px;
+    font-size: 16px;
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button:hover:not(:disabled) {
+    background-color: #45a049;
+}
+
+button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+
+.status {
+    margin-top: 10px;
+    color: #666;
+    font-size: 14px;
+    min-height: 20px;
+}
+
+/* Hidden canvas for rendering frames */
+#hiddenCanvas {
+    display: none;
+}
+
+.main-container {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    justify-content: center;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.design-container {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    min-width: 280px;
+    max-width: 320px;
+}
+
+.left-panel {
+    order: 1;
+}
+
+.center-panel {
+    order: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    min-width: 400px;
+}
+
+.right-panel {
+    order: 3;
+}
+
+.control-group {
+    margin-bottom: 15px;
+}
+
+.control-group label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* Footer styles */
+.footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: #333333;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+}
+
+.footer-btn {
+    background: none;
+    border: none;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    min-width: 50px;
+    min-height: 50px;
+}
+
+.footer-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.footer-btn svg {
+    display: block;
+}
+
+/* Adjust main content to not overlap footer */
+.main-container {
+    padding-bottom: 80px; /* Space for footer */
+}
+
+/* Vertical Slider Styles */
+.vertical-slider-container {
+    position: relative;
+    width: 100px;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.vertical-slider-track {
+    position: relative;
+    width: 10px;
+    height: 100%;
+    background-color: #ddd;
+    border-radius: 5px;
+}
+
+.vertical-slider-handle {
+    position: absolute;
+    width: 30px;
+    height: 15px;
+    background-color: #333;
+    border-radius: 3px;
+    cursor: pointer;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: auto;
+}
+
+/* Single Line track style */
+.vertical-slider-track.single-line::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: var(--single-line-width, 2px);
+    background-color: var(--single-line-color, #333);
+    transform: translateX(-50%);
+    z-index: 1;
+}
+
+/* Button Preview Styles */
+.button-preview-container {
+    margin-top: 30px;
+}
+
+.button-preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    min-height: 100px;
+}
+
+.toggle-button {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.toggle-button:hover {
+    transform: scale(1.05);
+}
+
+.toggle-button-state {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.toggle-button-state-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+.toggle-button-shape {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.toggle-button-text {
+    font-weight: bold;
+    min-width: 80px;
+}
+
+.toggle-button-shape.circle {
+    border-radius: 50%;
+}
+
+.toggle-button-shape.rectangle {
+    border-radius: 5px;
+}
+
+.toggle-button-shape.on {
+    background-color: #333;
+    color: white;
+    border-color: #333;
+}
+
+.toggle-button-shape.off {
+    background-color: transparent;
+    color: #333;
+    border-color: #333;
+}
+
+/* Drop shadow for buttons - will be applied dynamically via JavaScript */
+.toggle-button-shape.with-shadow {
+    /* Shadow properties will be set dynamically based on user settings */
+}
+
+/* Template Library Styles */
+.design-container.right-panel:last-child {
+    margin-top: 20px;
+}
+
+#templateName {
+    width: calc(100% - 10px);
+    padding: 5px;
+    margin-bottom: 10px;
+}
+
+#saveTemplateBtn,
+#loadTemplateBtn,
+#deleteTemplateBtn {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+#deleteTemplateBtn {
+    background-color: #f44336;
+}
+
+#deleteTemplateBtn:hover {
+    background-color: #d32f2f;
+}
+
+#templateSelector {
+    width: 100%;
+    padding: 5px;
+}

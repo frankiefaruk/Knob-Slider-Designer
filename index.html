@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Volume Control with Export</title>
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <div class="main-container">
+            <!-- Left Panel - Knob Design -->
+            <div class="design-container left-panel">
+                <h2>Knob Design</h2>
+                <div class="control-group">
+                    <label for="fillType">Knob Fill Type:</label>
+                    <select id="fillType">
+                        <option value="flat">Flat Color</option>
+                        <option value="gradient">Gradient</option>
+                        <option value="transparent">Transparent</option>
+                        <option value="custom">Custom Image</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="fillColor">Fill Color 1:</label>
+                    <input type="color" id="fillColor" value="#333333" />
+                </div>
+                <div
+                    class="control-group"
+                    id="fillColor2Group"
+                    style="display: none"
+                >
+                    <label for="fillColor2">Fill Color 2 (Gradient):</label>
+                    <input type="color" id="fillColor2" value="#111111" />
+                </div>
+                <div class="control-group" id="customFillImageGroup" style="display: none;">
+                    <label for="customFillImage">Custom Fill Image:</label>
+                    <input type="file" id="customFillImage" accept="image/*" />
+                </div>
+                <div class="control-group" id="customImageSizeGroup" style="display: none;">
+                    <label for="customImageSize">Custom Image Size:</label>
+                    <input type="range" id="customImageSize" min="10" max="200" value="100" />
+                </div>
+                <div class="control-group">
+                    <label for="knobStrokeColor">Knob Stroke Color:</label>
+                    <input type="color" id="knobStrokeColor" value="#555555" />
+                </div>
+                <div class="control-group">
+                    <label for="knobStrokeWidth">Knob Stroke Width:</label>
+                    <input
+                        type="range"
+                        id="knobStrokeWidth"
+                        min="0"
+                        max="10"
+                        value="0"
+                    />
+                </div>
+                <div class="control-group">
+                    <label for="strokeColor">Indicator Color:</label>
+                    <input type="color" id="strokeColor" value="#cccccc" />
+                </div>
+                <div class="control-group">
+                    <label for="fontColor">Font Color:</label>
+                    <input type="color" id="fontColor" value="#ffffff" />
+                </div>
+                <div class="control-group">
+                    <label for="fontSelector">Google Font:</label>
+                    <select id="fontSelector">
+                        <option value="Arial">Arial</option>
+                        <option value="Roboto">Roboto</option>
+                        <option value="Open Sans">Open Sans</option>
+                        <option value="Lato">Lato</option>
+                        <option value="Montserrat">Montserrat</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="fontSize">Font Size:</label>
+                    <input
+                        type="range"
+                        id="fontSize"
+                        min="20"
+                        max="80"
+                        value="48"
+                    />
+                </div>
+                <div class="control-group">
+                    <label for="fontWeight">Font Weight:</label>
+                    <select id="fontWeight">
+                        <option value="normal">Regular</option>
+                        <option value="bold">Bold</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="showVolumeNumber">Show Volume Number:</label>
+                    <input type="checkbox" id="showVolumeNumber" checked />
+                </div>
+                <div class="control-group">
+                    <label for="indicatorShape">Indicator Shape:</label>
+                    <select id="indicatorShape">
+                        <option value="line">Line</option>
+                        <option value="circle">Circle</option>
+                        <option value="triangle">Triangle</option>
+                        <option value="arrow">Arrow</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="indicatorSize">Indicator Size:</label>
+                    <input
+                        type="range"
+                        id="indicatorSize"
+                        min="1"
+                        max="20"
+                        value="10"
+                    />
+                </div>
+                <div class="control-group">
+                    <label for="backgroundColor">Background Color:</label>
+                    <input type="color" id="backgroundColor" value="#f0f0f0" />
+                </div>
+                <div class="control-group">
+                    <label for="resetColor">Reset Colour:</label>
+                    <input type="color" id="resetColor" value="#ff0000" />
+                </div>
+                <div class="control-group">
+                    <label for="shadowToggle">Drop Shadow:</label>
+                    <select id="shadowToggle">
+                        <option value="off">Off</option>
+                        <option value="on">On</option>
+                    </select>
+                </div>
+                <div
+                    class="control-group"
+                    id="shadowColorGroup"
+                    style="display: none"
+                >
+                    <label for="shadowColor">Shadow Color:</label>
+                    <input type="color" id="shadowColor" value="#000000" />
+                </div>
+                <div
+                    class="control-group"
+                    id="shadowBlurGroup"
+                    style="display: none"
+                >
+                    <label for="shadowBlur">Shadow Blur:</label>
+                    <input
+                        type="range"
+                        id="shadowBlur"
+                        min="0"
+                        max="20"
+                        value="10"
+                    />
+                </div>
+                <div
+                    class="control-group"
+                    id="shadowOffsetGroup"
+                    style="display: none"
+                >
+                    <label for="shadowOffset">Shadow Offset:</label>
+                    <input
+                        type="range"
+                        id="shadowOffset"
+                        min="0"
+                        max="20"
+                        value="5"
+                    />
+                </div>
+            </div>
+
+            <!-- Center Panel - Visual Elements -->
+            <div class="center-panel">
+                <div class="container">
+                    <div class="volume-control" id="volumeKnob">
+                        <div class="rotating-part" id="rotatingPart">
+                            <div class="volume-marker"></div>
+                        </div>
+                        <div class="volume-number" id="volumeNumber">0</div>
+                    </div>
+
+                    <div class="controls">
+                        <!-- Animate button moved to footer -->
+                    </div>
+
+                    <div class="status" id="status"></div>
+                </div>
+                <div class="vertical-slider-container">
+                    <div class="vertical-slider-track">
+                        <div class="vertical-slider-handle"></div>
+                    </div>
+                </div>
+                
+                <!-- Button Preview Area -->
+                <div class="button-preview-container">
+                    <div id="buttonPreview" class="button-preview">
+                        <!-- Buttons will be dynamically added here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel - Button Design -->
+            <div class="design-container right-panel">
+                <h2>Button Design</h2>
+                <div class="control-group">
+                    <label for="buttonShape">Button Shape:</label>
+                    <select id="buttonShape">
+                        <option value="circle">Circle</option>
+                        <option value="rectangle">Rectangle</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="buttonSize">Button Size:</label>
+                    <input
+                        type="range"
+                        id="buttonSize"
+                        min="20"
+                        max="100"
+                        value="60"
+                    />
+                </div>
+                <div class="control-group">
+                    <label for="buttonStrokeWidth">Stroke Width:</label>
+                    <input
+                        type="range"
+                        id="buttonStrokeWidth"
+                        min="1"
+                        max="10"
+                        value="2"
+                    />
+                </div>
+                <div class="control-group">
+                    <label for="buttonText">Button Text:</label>
+                    <input type="text" id="buttonText" value="Reverb" placeholder="Enter button text" />
+                </div>
+                <div class="control-group">
+                    <label for="buttonFontSize">Font Size:</label>
+                    <input
+                        type="range"
+                        id="buttonFontSize"
+                        min="10"
+                        max="30"
+                        value="16"
+                    />
+                </div>
+                <div class="control-group">
+                    <label for="buttonCornerRadius">Corner Radius (Rectangle):</label>
+                    <input
+                        type="range"
+                        id="buttonCornerRadius"
+                        min="0"
+                        max="20"
+                        value="5"
+                    />
+                </div>
+                <div class="control-group">
+                    <label for="buttonShadowToggle">Drop Shadow:</label>
+                    <select id="buttonShadowToggle">
+                        <option value="off">Off</option>
+                        <option value="on">On</option>
+                    </select>
+                </div>
+                <div
+                    class="control-group"
+                    id="buttonShadowColorGroup"
+                    style="display: none"
+                >
+                    <label for="buttonShadowColor">Shadow Color:</label>
+                    <input type="color" id="buttonShadowColor" value="#000000" />
+                </div>
+                <div
+                    class="control-group"
+                    id="buttonShadowBlurGroup"
+                    style="display: none"
+                >
+                    <label for="buttonShadowBlur">Shadow Blur:</label>
+                    <input
+                        type="range"
+                        id="buttonShadowBlur"
+                        min="0"
+                        max="20"
+                        value="10"
+                    />
+                </div>
+                <div
+                    class="control-group"
+                    id="buttonShadowOffsetGroup"
+                    style="display: none"
+                >
+                    <label for="buttonShadowOffset">Shadow Offset:</label>
+                    <input
+                        type="range"
+                        id="buttonShadowOffset"
+                        min="0"
+                        max="20"
+                        value="5"
+                    />
+                </div>
+                <div class="control-group">
+                    <button id="addButtonBtn">Add Button</button>
+                    <button id="clearButtonsBtn">Clear All Buttons</button>
+                </div>
+            </div>
+
+            <!-- Right Panel - Slider Design -->
+            <div class="design-container right-panel">
+                <h2>Slider Design</h2>
+                <div class="control-group">
+                    <label for="sliderFillType">Slider Fill Type:</label>
+                    <select id="sliderFillType">
+                        <option value="flat">Flat Color</option>
+                        <option value="gradient">Gradient</option>
+                        <option value="transparent">Transparent</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="sliderFillColor">Slider Fill Color:</label>
+                    <input type="color" id="sliderFillColor" value="#333333" />
+                </div>
+                <div class="control-group">
+                    <label for="handlerFillColor">Handler Fill Color:</label>
+                    <input type="color" id="handlerFillColor" value="#333333" />
+                </div>
+                <div class="control-group">
+                    <label for="handlerStrokeColor"
+                        >Handler Stroke Color:</label
+                    >
+                    <input
+                        type="color"
+                        id="handlerStrokeColor"
+                        value="#555555"
+                    />
+                </div>
+                <div class="control-group">
+                    <label for="handlerShape">Handler Shape:</label>
+                    <select id="handlerShape">
+                        <option value="rectangle">Rectangle</option>
+                        <option value="circle">Circle</option>
+                        <option value="triangle">Triangle</option>
+                        <option value="custom">Custom Image</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="handlerSize">Handler Size:</label>
+                    <input
+                        type="range"
+                        id="handlerSize"
+                        min="5"
+                        max="50"
+                        value="15"
+                    />
+                </div>
+                <div class="control-group" id="customHandlerImageGroup" style="display: none;">
+                    <label for="customHandlerImage">Custom Handler Image:</label>
+                    <input type="file" id="customHandlerImage" accept="image/*" />
+                </div>
+                <div class="control-group" id="customHandlerSizeGroup" style="display: none;">
+                    <label for="customHandlerSize">Custom Handler Size:</label>
+                    <input type="range" id="customHandlerSize" min="5" max="100" value="50" />
+                </div>
+                <div class="control-group">
+                    <label for="trackShape">Track Shape:</label>
+                    <select id="trackShape">
+                        <option value="rectangle">Rectangle</option>
+                        <option value="rounded">Rounded Rectangle</option>
+                        <option value="stroke">Stroke</option>
+                        <option value="singleLine">Single Line</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="progressFill">Progress Fill:</label>
+                    <input type="checkbox" id="progressFill" />
+                </div>
+                <div class="control-group">
+                    <label for="sliderStrokeWidth">Slider Stroke Width:</label>
+                    <input
+                        type="range"
+                        id="sliderStrokeWidth"
+                        min="1"
+                        max="10"
+                        value="2"
+                    />
+                </div>
+            </div>
+
+            <!-- Template Library -->
+            <div class="design-container right-panel">
+                <h2>Template Library</h2>
+                <div class="control-group">
+                    <label for="templateName">Template Name:</label>
+                    <input type="text" id="templateName" placeholder="Enter template name" />
+                </div>
+                <div class="control-group">
+                    <button id="saveTemplateBtn">Save Template</button>
+                </div>
+                <div class="control-group">
+                    <label for="templateSelector">Load Template:</label>
+                    <select id="templateSelector"></select>
+                </div>
+                <div class="control-group">
+                    <button id="loadTemplateBtn">Load Template</button>
+                    <button id="deleteTemplateBtn">Delete Template</button>
+                </div>
+        </div>
+
+        <!-- Footer with action buttons -->
+        <footer class="footer">
+            <button id="animateBtn" class="footer-btn" title="Animate 0→127">
+                <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="white"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                >
+                    <polygon points="5,3 19,12 5,21 5,3"></polygon>
+                </svg>
+            </button>
+            <button
+                id="exportBtn"
+                class="footer-btn"
+                title="Export PNG Sequence"
+            >
+                <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="white"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                >
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7,10 12,15 17,10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+            </button>
+            <label for="upload-input" class="footer-btn" title="Upload .dspreset File">
+                <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="white"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                >
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+            </label>
+            <input type="file" id="upload-input" accept=".dspreset" style="display: none;" />
+            <button id="resetBtn" class="footer-btn" title="Reset to 0">
+                <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="white"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                >
+                    <polyline points="3,6 5,6 21,6"></polyline>
+                    <path
+                        d="M19,6v14a2,2 0 0,1-2,2H7a2,2 0 0,1-2-2V6m3,0V4a2,2 0 0,1,2-2h4a2,2 0 0,1,2,2v2"
+                    ></path>
+                    <line x1="10" y1="11" x2="10" y2="17"></line>
+                    <line x1="14" y1="11" x2="14" y2="17"></line>
+                </svg>
+            </button>
+            <button
+                id="resetSettingsBtn"
+                class="footer-btn"
+                title="Reset to Default Settings"
+            >
+                <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="white"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                >
+                    <path
+                        d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"
+                    ></path>
+                    <path d="M21 3v5h-5"></path>
+                    <path
+                        d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"
+                    ></path>
+                    <path d="M8 16H3v5"></path>
+                </svg>
+            </button>
+        </footer>
+
+        <!-- Hidden canvas for rendering frames -->
+        <canvas id="hiddenCanvas" width="200" height="200"></canvas>
+
+        <script src="https://unpkg.com/jszip@3.10.1/dist/jszip.min.js"></script>
+        <script src="https://unpkg.com/FileSaver.js@2.0.5/dist/FileSaver.min.js"></script>
+        <script src="script.js"></script>
+    </body>
+</html>
