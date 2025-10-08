@@ -1393,6 +1393,105 @@ document.addEventListener("DOMContentLoaded", function () {
     return croppedCanvas;
   }
 
+  // Helper function to draw a single knob frame onto a canvas context
+  async function drawKnobFrame(ctx, frameIndex, frameCount) {
+    const knobRadius = 100;
+    const width = 400;
+    const height = 400;
+    const centerX = width / 2;
+    const centerY = height / 2;
+
+    const volume = frameIndex;
+    const rotation = (volume / (frameCount - 1)) * 270 - 135;
+
+    // Clear the canvas with transparency
+    ctx.clearRect(0, 0, width, height);
+
+    // Save context state
+    ctx.save();
+    ctx.translate(centerX, centerY);
+
+    const strokeWidthInt = parseInt(knobStrokeWidth) || 0;
+    const shadowBlurInt =
+      shadowToggle === "on" ? parseInt(shadowBlur) || 0 : 0;
+    const shadowOffsetInt =
+      shadowToggle === "on" ? parseInt(shadowOffset) || 0 : 0;
+
+    // Apply drop shadow to the entire knob
+    if (shadowToggle === "on") {
+      ctx.shadowColor = shadowColor;
+      ctx.shadowOffsetX = shadowOffsetInt;
+      ctx.shadowOffsetY = shadowOffsetInt;
+      ctx.shadowBlur = shadowBlurInt;
+    }
+
+    // Draw the knob background
+    ctx.beginPath();
+    ctx.arc(0, 0, knobRadius, 0, Math.PI * 2);
+
+    let canvasBackgroundStyle;
+    switch (fillType) {
+      case "flat":
+        canvasBackgroundStyle = fillColor;
+        break;
+      case "gradient":
+        const gradient = ctx.createRadialGradient(
+          0,
+          0,
+          0,
+          0,
+          0,
+          knobRadius,
+        );
+        gradient.addColorStop(0, fillColor);
+        gradient.addColorStop(1, fillColor2);
+        canvasBackgroundStyle = gradient;
+        break;
+      case "transparent":
+        canvasBackgroundStyle = "transparent";
+        break;
+      default:
+        canvasBackgroundStyle = fillColor;
+    }
+    ctx.fillStyle = canvasBackgroundStyle;
+    ctx.fill();
+
+    // Reset shadow for inner elements
+    ctx.shadowColor = "transparent";
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 0;
+    ctx.shadowBlur = 0;
+
+    // Draw knob stroke if applicable
+    if (strokeWidthInt > 0) {
+      ctx.lineWidth = strokeWidthInt;
+      ctx.strokeStyle = knobStrokeColor;
+      ctx.stroke();
+    }
+
+    // Apply rotation for the indicator
+    ctx.rotate((rotation * Math.PI) / 180);
+    drawIndicatorOnCanvas(
+      ctx,
+      indicatorShape,
+      strokeColor,
+      fillColor,
+      indicatorSize,
+      knobRadius,
+    );
+    ctx.rotate((-rotation * Math.PI) / 180);
+
+    ctx.restore();
+
+    // Draw the volume number (always upright)
+    if (showVolumeNumber) {
+      ctx.font = `${fontWeight} ${fontSize}px "${currentFont}"`;
+      ctx.fillStyle = fontColor;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(volume.toString(), centerX, centerY);
+    }
+  }
   // Updated exportSpriteSheets function with proper transparent space removal
   async function exportSpriteSheets() {
     // Disable buttons during export
@@ -1402,6 +1501,15 @@ document.addEventListener("DOMContentLoaded", function () {
     status.textContent = "Preparing frames...";
 
     try {
+       // Ensure fonts are loaded before rendering to prevent visual inconsistencies.
+       status.textContent = "Waiting for fonts to load...";
+       await document.fonts.ready;
+       console.log("Fonts are ready, starting export.");
+       status.textContent = "Fonts loaded. Preparing frames...";
+
+       // Add a small delay to ensure the status message is visible for testing.
+       await new Promise(resolve => setTimeout(resolve, 500));
+
       const zip = new JSZip();
 
       if (dspresetContent && dspresetFilename) {
@@ -1429,105 +1537,10 @@ document.addEventListener("DOMContentLoaded", function () {
       tempCanvas.height = 400;
       const tempCtx = tempCanvas.getContext("2d");
 
-      const strokeWidthInt = parseInt(knobStrokeWidth) || 0;
-      const shadowBlurInt =
-        shadowToggle === "on" ? parseInt(shadowBlur) || 0 : 0;
-      const shadowOffsetInt =
-        shadowToggle === "on" ? parseInt(shadowOffset) || 0 : 0;
-      const margin = Math.max(
-        strokeWidthInt,
-        shadowBlurInt + shadowOffsetInt,
-        20,
-      );
-      const knobRadius = 100;
-
       for (let i = 0; i < frameCount; i++) {
         status.textContent = `Cropping knob frame ${i + 1} of ${frameCount}...`;
 
-        const volume = i;
-        const rotation = (volume / maxVolume) * 270 - 135;
-
-        // Clear the canvas with transparency
-        tempCtx.clearRect(0, 0, tempCanvas.width, tempCanvas.height);
-
-        // Save context state
-        tempCtx.save();
-        tempCtx.translate(200, 200); // Center of large canvas
-
-        // Apply drop shadow to the entire knob
-        if (shadowToggle === "on") {
-          tempCtx.shadowColor = shadowColor;
-          tempCtx.shadowOffsetX = shadowOffsetInt;
-          tempCtx.shadowOffsetY = shadowOffsetInt;
-          tempCtx.shadowBlur = shadowBlurInt;
-        }
-
-        // Draw the knob background
-        tempCtx.beginPath();
-        tempCtx.arc(0, 0, knobRadius, 0, Math.PI * 2);
-
-        let canvasBackgroundStyle;
-        switch (fillType) {
-          case "flat":
-            canvasBackgroundStyle = fillColor;
-            break;
-          case "gradient":
-            const gradient = tempCtx.createRadialGradient(
-              0,
-              0,
-              0,
-              0,
-              0,
-              knobRadius,
-            );
-            gradient.addColorStop(0, fillColor);
-            gradient.addColorStop(1, fillColor2);
-            canvasBackgroundStyle = gradient;
-            break;
-          case "transparent":
-            canvasBackgroundStyle = "transparent";
-            break;
-          default:
-            canvasBackgroundStyle = fillColor;
-        }
-        tempCtx.fillStyle = canvasBackgroundStyle;
-        tempCtx.fill();
-
-        // Reset shadow for inner elements
-        tempCtx.shadowColor = "transparent";
-        tempCtx.shadowOffsetX = 0;
-        tempCtx.shadowOffsetY = 0;
-        tempCtx.shadowBlur = 0;
-
-        // Draw knob stroke if applicable
-        if (strokeWidthInt > 0) {
-          tempCtx.lineWidth = strokeWidthInt;
-          tempCtx.strokeStyle = knobStrokeColor;
-          tempCtx.stroke();
-        }
-
-        // Apply rotation for the indicator
-        tempCtx.rotate((rotation * Math.PI) / 180);
-        drawIndicatorOnCanvas(
-          tempCtx,
-          indicatorShape,
-          strokeColor,
-          fillColor,
-          indicatorSize,
-          knobRadius,
-        );
-        tempCtx.rotate((-rotation * Math.PI) / 180);
-
-        tempCtx.restore();
-
-        // Draw the volume number (always upright)
-        if (showVolumeNumber) {
-          tempCtx.font = `${fontWeight} ${fontSize}px "${currentFont}"`;
-          tempCtx.fillStyle = fontColor;
-          tempCtx.textAlign = "center";
-          tempCtx.textBaseline = "middle";
-          tempCtx.fillText(volume.toString(), 200, 200);
-        }
+        await drawKnobFrame(tempCtx, i, frameCount);
 
         // Crop this frame to remove transparent space
         const croppedFrame = cropCanvas(tempCanvas);
@@ -1744,6 +1757,7 @@ document.addEventListener("DOMContentLoaded", function () {
   async function drawVerticalSliderFrameLarge(ctx, frameIndex, maxFrames) {
     const width = 200;
     const height = 300;
+    const borderRadius = 5;
 
     // Clear with transparency
     ctx.clearRect(0, 0, width, height);
