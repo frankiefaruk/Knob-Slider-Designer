@@ -794,23 +794,34 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function updateKnobStyle() {
-    let backgroundStyle;
+    // Reset background properties to avoid conflicts between fill types
+    volumeKnob.style.backgroundImage = "none";
+    volumeKnob.style.backgroundSize = "cover"; // Default size
 
     switch (fillType) {
       case "flat":
-        backgroundStyle = fillColor;
+        volumeKnob.style.background = fillColor;
         break;
       case "gradient":
-        backgroundStyle = `radial-gradient(circle, ${fillColor}, ${fillColor2})`;
+        volumeKnob.style.background = `radial-gradient(circle, ${fillColor}, ${fillColor2})`;
         break;
       case "transparent":
-        backgroundStyle = "transparent";
+        volumeKnob.style.background = "transparent";
+        break;
+      case "custom":
+        if (customFillImage) {
+          volumeKnob.style.backgroundColor = "transparent"; // Ensure image is not obscured
+          volumeKnob.style.backgroundImage = `url(${customFillImage})`;
+          volumeKnob.style.backgroundSize = `${customImageSize}%`;
+        } else {
+          // Fallback to flat color if no custom image is available
+          volumeKnob.style.background = fillColor;
+        }
         break;
       default:
-        backgroundStyle = `radial-gradient(circle, ${fillColor}, #111)`;
+        // Fallback for any unexpected fillType value
+        volumeKnob.style.background = `radial-gradient(circle, ${fillColor}, #111)`;
     }
-
-    volumeKnob.style.background = backgroundStyle;
     volumeNumber.style.color = fontColor;
     volumeNumber.style.fontFamily = currentFont;
     volumeNumber.style.fontSize = `${fontSize}px`;
@@ -1429,6 +1440,14 @@ document.addEventListener("DOMContentLoaded", function () {
       tempCanvas.height = 400;
       const tempCtx = tempCanvas.getContext("2d");
 
+      // Pre-load custom fill image if it's selected
+      let customFillImageObject = null;
+      if (fillType === "custom" && customFillImage) {
+        customFillImageObject = new Image();
+        customFillImageObject.src = customFillImage;
+        await customFillImageObject.decode(); // Ensure image is loaded before rendering
+      }
+
       const strokeWidthInt = parseInt(knobStrokeWidth) || 0;
       const shadowBlurInt =
         shadowToggle === "on" ? parseInt(shadowBlur) || 0 : 0;
@@ -1466,32 +1485,46 @@ document.addEventListener("DOMContentLoaded", function () {
         tempCtx.beginPath();
         tempCtx.arc(0, 0, knobRadius, 0, Math.PI * 2);
 
-        let canvasBackgroundStyle;
-        switch (fillType) {
-          case "flat":
-            canvasBackgroundStyle = fillColor;
-            break;
-          case "gradient":
-            const gradient = tempCtx.createRadialGradient(
-              0,
-              0,
-              0,
-              0,
-              0,
-              knobRadius,
-            );
-            gradient.addColorStop(0, fillColor);
-            gradient.addColorStop(1, fillColor2);
-            canvasBackgroundStyle = gradient;
-            break;
-          case "transparent":
-            canvasBackgroundStyle = "transparent";
-            break;
-          default:
-            canvasBackgroundStyle = fillColor;
+        if (fillType === "custom" && customFillImageObject) {
+          // Custom image fill
+          tempCtx.save();
+          tempCtx.clip(); // Clip to the circular path
+          const imgWidth = customFillImageObject.width;
+          const imgHeight = customFillImageObject.height;
+          const size = (parseInt(customImageSize) / 100) * knobRadius * 2;
+          const x = -size / 2;
+          const y = -size / 2;
+          tempCtx.drawImage(customFillImageObject, x, y, size, size);
+          tempCtx.restore();
+        } else {
+          // Standard color/gradient fill
+          let canvasBackgroundStyle;
+          switch (fillType) {
+            case "flat":
+              canvasBackgroundStyle = fillColor;
+              break;
+            case "gradient":
+              const gradient = tempCtx.createRadialGradient(
+                0,
+                0,
+                0,
+                0,
+                0,
+                knobRadius,
+              );
+              gradient.addColorStop(0, fillColor);
+              gradient.addColorStop(1, fillColor2);
+              canvasBackgroundStyle = gradient;
+              break;
+            case "transparent":
+              canvasBackgroundStyle = "transparent";
+              break;
+            default:
+              canvasBackgroundStyle = fillColor;
+          }
+          tempCtx.fillStyle = canvasBackgroundStyle;
+          tempCtx.fill();
         }
-        tempCtx.fillStyle = canvasBackgroundStyle;
-        tempCtx.fill();
 
         // Reset shadow for inner elements
         tempCtx.shadowColor = "transparent";
