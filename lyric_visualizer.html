@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rhythm-Lyric Visualizer</title>
+    <link rel="stylesheet" href="lyric_visualizer.css">
+</head>
+<body>
+    <header>
+        <h1>Rhythm-Lyric Visualizer</h1>
+    </header>
+    <div id="song-info">
+        <h2 id="song-title"></h2>
+        <p><span id="tempo"></span>bpm - <span id="time-signature"></span></p>
+    </div>
+    <main>
+        <div id="visualization-container">
+            <!-- Visualization will be generated here -->
+        </div>
+        <div id="controls">
+            <button id="toggle-rectangles">Toggle Rectangles</button>
+            <button id="edit-lyrics">Edit Lyrics</button>
+            <button id="revise-rhymes">Revise Rhymes</button>
+            <button id="rewrite-lyrics">Rewrite Lyrics</button>
+            <button id="randomize-lyrics">Randomize Lyrics</button>
+            <button id="randomize-rests">Randomize Rests</button>
+        </div>
+    </main>
+    <footer>
+        <p>Powered by AI</p>
+    </footer>
+    <script src="lyric_visualizer.js"></script>
+</body>
+</html>
